@@ -131,3 +131,7 @@ footer input{flex:1;min-width:200px;padding:14px 22px;border-radius:99px;border:
 footer small{color:var(--choc-soft)}
 
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}
+
+.photo{position:absolute;inset:0;width:100%!important;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tile{position:relative}
+.card:hover .thumb .photo{transform:scale(1.05)}

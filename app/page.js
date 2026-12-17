@@ -6,18 +6,18 @@ const NAV = [["HOME","home"],["DISCOVER","discover"],["SKINCARE","skincare"],["M
 
 // Thay ảnh thật: thêm trường "img" và dùng <img> trong <Thumb />
 const PRODUCTS = [
-  { id:1, name:"Dewy Barrier Serum", brand:"Skin1004", price:420000, rating:4.8, reviews:312, cat:"Skincare", bg:"#E8C4BB", fg:"#7A1F2B", shape:"dropper", tag:"Best seller" },
-  { id:2, name:"Soft Cloud Moisturiser", brand:"Laneige", price:520000, rating:4.7, reviews:208, cat:"Skincare", bg:"#EFE2D3", fg:"#3B2418", shape:"jar" },
-  { id:3, name:"Velvet Tint 04 Rosewood", brand:"Romand", price:195000, rating:4.9, reviews:540, cat:"Makeup", bg:"#7A1F2B", fg:"#F6EFE6", shape:"tube", tag:"New" },
-  { id:4, name:"Milky Cleansing Balm", brand:"Banila Co", price:350000, rating:4.6, reviews:176, cat:"Skincare", bg:"#D9B8A8", fg:"#3B2418", shape:"jar" },
-  { id:5, name:"Glow Cushion SPF 50", brand:"Clio", price:480000, rating:4.8, reviews:289, cat:"Makeup", bg:"#3B2418", fg:"#E8C4BB", shape:"compact" },
-  { id:6, name:"Calm Centella Toner", brand:"Round Lab", price:280000, rating:4.7, reviews:421, cat:"Skincare", bg:"#F1D4CC", fg:"#7A1F2B", shape:"bottle" },
+  { id:1, name:"Dewy Barrier Serum", brand:"Skin1004", price:420000, rating:4.8, reviews:312, cat:"Skincare", bg:"#E8C4BB", fg:"#7A1F2B", shape:"dropper", tag:"Best seller", img:"/images/product-1.jpg" },
+  { id:2, name:"Soft Cloud Moisturiser", brand:"Laneige", price:520000, rating:4.7, reviews:208, cat:"Skincare", bg:"#EFE2D3", fg:"#3B2418", shape:"jar", img:"/images/product-2.jpg" },
+  { id:3, name:"Velvet Tint 04 Rosewood", brand:"Romand", price:195000, rating:4.9, reviews:540, cat:"Makeup", bg:"#7A1F2B", fg:"#F6EFE6", shape:"tube", tag:"New", img:"/images/product-3.jpg" },
+  { id:4, name:"Milky Cleansing Balm", brand:"Banila Co", price:350000, rating:4.6, reviews:176, cat:"Skincare", bg:"#D9B8A8", fg:"#3B2418", shape:"jar", img:"/images/product-4.jpg" },
+  { id:5, name:"Glow Cushion SPF 50", brand:"Clio", price:480000, rating:4.8, reviews:289, cat:"Makeup", bg:"#3B2418", fg:"#E8C4BB", shape:"compact", img:"/images/product-3.jpg" },
+  { id:6, name:"Calm Centella Toner", brand:"Round Lab", price:280000, rating:4.7, reviews:421, cat:"Skincare", bg:"#F1D4CC", fg:"#7A1F2B", shape:"bottle", img:"/images/product-6.jpg" },
 ];
 const BRANDS = [["Laneige","Cấp ẩm, mặt nạ ngủ"],["Skin1004","Rau má, phục hồi da"],["Romand","Son tint, makeup trẻ trung"],["Clio","Nền và mắt môi"],["Round Lab","Làm sạch dịu nhẹ"],["Banila Co","Tẩy trang"]];
 const STORIES = [
-  { t:"Quy trình 5 bước cho làn da căng nước", d:"Từ sữa rửa mặt đến kem chống nắng, mỗi bước làm gì và có thể bỏ bước nào.", tag:"Skincare 101", a:"#E8C4BB", b:"#7A1F2B", big:true },
-  { t:"Đọc bảng thành phần trong 3 phút", d:"Ba nhóm hoạt chất bạn nên biết trước khi mua serum.", tag:"Kiến thức", a:"#EFE2D3", b:"#3B2418" },
-  { t:"Makeup tông nâu hồng cho ngày đi học", d:"Một bảng màu, bốn kiểu trang điểm nhanh.", tag:"Makeup", a:"#D9B8A8", b:"#7A1F2B" },
+  { t:"Quy trình 5 bước cho làn da căng nước", d:"Từ sữa rửa mặt đến kem chống nắng, mỗi bước làm gì và có thể bỏ bước nào.", tag:"Skincare 101", img:"/images/pink.jpg", a:"#E8C4BB", b:"#7A1F2B", big:true },
+  { t:"Đọc bảng thành phần trong 3 phút", d:"Ba nhóm hoạt chất bạn nên biết trước khi mua serum.", tag:"Kiến thức", img:"/images/product-4.jpg", a:"#EFE2D3", b:"#3B2418" },
+  { t:"Makeup tông nâu hồng cho ngày đi học", d:"Một bảng màu, bốn kiểu trang điểm nhanh.", tag:"Makeup", img:"/images/product-3.jpg", a:"#D9B8A8", b:"#7A1F2B" },
 ];
 const fmt = (n) => n.toLocaleString("vi-VN") + "đ";
 
@@ -31,6 +31,18 @@ function Bottle({ shape, fg, bg }) {
     bottle: <><rect x="40" y="2" width="20" height="20" rx="5" {...common}/><rect x="44" y="22" width="12" height="14" {...common}/><path d="M24 48q0-12 14-12h24q14 0 14 12v84q0 10-10 10H34q-10 0-10-10z" {...common}/><rect x="32" y="72" width="36" height="42" rx="4" fill={bg} opacity=".35"/></>,
   };
   return <svg viewBox="0 0 100 150" aria-hidden="true">{shapes[shape]}</svg>;
+}
+
+function Thumb({ p }) {
+  const [bad, setBad] = useState(false);
+  if (bad) return <Bottle shape={p.shape} fg={p.fg} bg={p.bg} />;
+  return <img className="photo" src={p.img} alt={p.name} style={{ objectPosition: p.pos }} onError={() => setBad(true)} />;
+}
+
+function HeroArt() {
+  const [bad, setBad] = useState(false);
+  if (bad) return <svg viewBox="0 0 300 400" aria-hidden="true"><circle cx="150" cy="150" r="90" fill="#F6EFE6" opacity=".55"/><g transform="translate(105 120) scale(1.5)"><Bottle shape="dropper" fg="#7A1F2B" bg="#E8C4BB" /></g></svg>;
+  return <img className="photo" src="/images/hero.jpg" alt="MUSE SKIN" onError={() => setBad(true)} />;
 }
 
 const Stars = ({ r, n }) => (
@@ -48,7 +60,7 @@ function Card({ p, liked, onLike, onAdd }) {
         <motion.button whileTap={{ scale: .8 }} className="heart" onClick={() => onLike(p.id)} aria-pressed={liked} aria-label={liked ? "Bỏ khỏi bộ sưu tập" : "Thêm vào bộ sưu tập"}>
           {liked ? "♥" : "♡"}
         </motion.button>
-        <Bottle shape={p.shape} fg={p.fg} bg={p.bg} />
+        <Thumb p={p} />
       </div>
       <div className="meta">
         <span className="brand">{p.brand}</span>
@@ -120,7 +132,7 @@ export default function Page() {
                 <a className="btn ghost" href="#stories">Đọc Beauty Stories</a>
               </motion.div>
               <motion.div className="arch" style={{ y: archY }} initial={{ clipPath: "inset(100% 0 0 0)" }} animate={{ clipPath: "inset(0% 0 0 0)" }} transition={{ duration: 1.4, delay: .4, ease: [.16, 1, .3, 1] }}>
-                <svg viewBox="0 0 300 400" aria-hidden="true"><circle cx="150" cy="150" r="90" fill="#F6EFE6" opacity=".55"/><g transform="translate(105 120) scale(1.5)"><Bottle shape="dropper" fg="#7A1F2B" bg="#E8C4BB" /></g></svg>
+                <HeroArt />
               </motion.div>
             </div>
           </div>
@@ -143,8 +155,8 @@ export default function Page() {
               </div>
             </motion.div>
             <motion.div className="collage" {...reveal}>
-              <div className="tile" style={{ background: "linear-gradient(160deg,#E8C4BB,#c98f84)" }} />
-              <div className="tile" style={{ background: "linear-gradient(160deg,#3B2418,#7A1F2B)" }} />
+              <div className="tile"><img className="photo" src="/images/product-1.jpg" alt="Radiant Serum" /></div>
+              <div className="tile"><img className="photo" src="/images/product-6.jpg" alt="Glow Sheet Mask" /></div>
             </motion.div>
           </div>
         </section>
@@ -163,7 +175,7 @@ export default function Page() {
               </div>
             </div>
             <motion.div layout className="products" id="makeup">
-              <AnimatePresence mode="popLayout">
+              <AnimatePresence>
                 {shown.map((p) => <Card key={p.id} p={p} liked={liked.includes(p.id)} onLike={like} onAdd={add} />)}
               </AnimatePresence>
             </motion.div>
@@ -201,7 +213,7 @@ export default function Page() {
             ) : (
               <div className="mini"><AnimatePresence>{saved.map((p) => (
                 <motion.div key={p.id} layout initial={{ opacity: 0, scale: .9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .9 }} className="card">
-                  <div className="thumb" style={{ background: p.bg }}><Bottle shape={p.shape} fg={p.fg} bg={p.bg} /></div>
+                  <div className="thumb" style={{ background: p.bg }}><Thumb p={p} /></div>
                   <div className="meta"><span className="brand">{p.brand}</span><h3 style={{ fontSize: 22 }}>{p.name}</h3><span className="price">{fmt(p.price)}</span></div>
                 </motion.div>))}</AnimatePresence></div>
             )}
@@ -235,7 +247,7 @@ export default function Page() {
 function Story({ s }) {
   return (
     <motion.article className={`story ${s.big ? "big" : ""}`} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: .8 }}>
-      <div className="img"><div style={{ background: `linear-gradient(150deg, ${s.a}, ${s.b})` }} /></div>
+      <div className="img"><div style={{ background: `linear-gradient(150deg, ${s.a}, ${s.b})` }}><img src={s.img} alt="" style={{ width:"100%", height:"100%", objectFit:"cover", display:"block" }} /></div></div>
       <small>{s.tag}</small>
       <h3>{s.t}</h3>
       <p>{s.d}</p>
