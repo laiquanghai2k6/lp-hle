@@ -6,12 +6,12 @@ const sans = Hanken_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--f-sa
 
 export const metadata = {
   title: "MUSE SKIN | Your Skin, Your Story.",
-  description: "Mỹ phẩm, chăm sóc da và câu chuyện làm đẹp dành cho phái nữ 18–30 tuổi.",
+  description: "Beauty products, skincare and beauty stories for women aged 18–30.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="vi" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>{children}</body>
     </html>
   );
