@@ -4,7 +4,7 @@ import { motion, MotionConfig, AnimatePresence, useScroll, useTransform } from "
 
 const NAV = [["HOME","home"],["DISCOVER","discover"],["SKINCARE","skincare"],["MAKEUP","makeup"],["BRANDS","brands"],["BEAUTY STORIES","stories"],["MY COLLECTION","collection"]];
 
-// Thay ảnh thật: thêm trường "img" và dùng <img> trong <Thumb />
+// To use real photos: set the "img" field; <Thumb /> renders it with <img>
 const PRODUCTS = [
   { id:1, name:"Radiant Serum 30ml", brand:"MUSE SKIN", price:420000, rating:4.8, reviews:312, cat:"Skincare", bg:"#E8D9C8", fg:"#7A1F2B", shape:"dropper", tag:"Best seller", img:"/images/product-1.jpg" },
   { id:2, name:"Hydra Cream 50ml", brand:"MUSE SKIN", price:520000, rating:4.7, reviews:208, cat:"Skincare", bg:"#EFE2D3", fg:"#3B2418", shape:"jar", img:"/images/product-2.jpg" },
@@ -13,14 +13,14 @@ const PRODUCTS = [
   { id:5, name:"Glow Cushion", brand:"MUSE SKIN", price:480000, rating:4.8, reviews:289, cat:"Makeup", bg:"#3B2418", fg:"#E8C4BB", shape:"compact", img:"/images/product-3.jpg", pos:"100% 60%" },
   { id:6, name:"Glow Sheet Mask", brand:"MUSE SKIN", price:180000, rating:4.7, reviews:421, cat:"Skincare", bg:"#F1D4CC", fg:"#7A1F2B", shape:"jar", img:"/images/product-6.jpg" },
 ];
-const BRANDS = [["Laneige","Cấp ẩm, mặt nạ ngủ"],["Skin1004","Rau má, phục hồi da"],["Romand","Son tint, makeup trẻ trung"],["Clio","Nền và mắt môi"],["Round Lab","Làm sạch dịu nhẹ"],["Banila Co","Tẩy trang"]];
+const BRANDS = [["Laneige","Hydration and sleeping masks"],["Skin1004","Centella and skin recovery"],["Romand","Lip tints and youthful makeup"],["Clio","Base, eye and lip makeup"],["Round Lab","Gentle cleansing"],["Banila Co","Makeup removal"]];
 const STORIES = [
-  { t:"Quy trình 5 bước cho làn da căng nước", d:"Từ sữa rửa mặt đến kem chống nắng, mỗi bước làm gì và có thể bỏ bước nào.", tag:"Skincare 101", img:"/images/pink.jpg", a:"#E8C4BB", b:"#7A1F2B", big:true },
-  { t:"Đọc bảng thành phần trong 3 phút", d:"Ba nhóm hoạt chất bạn nên biết trước khi mua serum.", tag:"Kiến thức", img:"/images/product-4.jpg", a:"#EFE2D3", b:"#3B2418" },
-  { t:"Makeup tông nâu hồng cho ngày đi học", d:"Một bảng màu, bốn kiểu trang điểm nhanh.", tag:"Makeup", img:"/images/product-3.jpg", a:"#D9B8A8", b:"#7A1F2B" },
+  { t:"A 5-step routine for plump, hydrated skin", d:"From cleanser to sunscreen: what each step does and which ones you can skip.", tag:"Skincare 101", img:"/images/pink.jpg", a:"#E8C4BB", b:"#7A1F2B", big:true },
+  { t:"Read an ingredient list in 3 minutes", d:"Three groups of active ingredients to know before you buy a serum.", tag:"Know-how", img:"/images/product-4.jpg", a:"#EFE2D3", b:"#3B2418" },
+  { t:"Rosy brown makeup for school days", d:"One palette, four quick looks.", tag:"Makeup", img:"/images/product-3.jpg", a:"#D9B8A8", b:"#7A1F2B" },
 ];
-const BUY_URL = "#"; // thay bằng link Shopee / Zalo / form đặt hàng của khách
-const fmt = (n) => n.toLocaleString("vi-VN") + "đ";
+const BUY_URL = "#"; // replace with the client's Shopee / Zalo / order form link
+const fmt = (n) => n.toLocaleString("en-US") + " VND";
 
 function Bottle({ shape, fg, bg }) {
   const common = { fill: fg };
@@ -47,7 +47,7 @@ function HeroArt() {
 }
 
 const Stars = ({ r, n }) => (
-  <span className="stars" aria-label={`${r} trên 5 sao`}>
+  <span className="stars" aria-label={`${r} out of 5 stars`}>
     {"★".repeat(Math.round(r))}{"☆".repeat(5 - Math.round(r))}<small>{r} ({n})</small>
   </span>
 );
@@ -58,7 +58,7 @@ function Card({ p, liked, onLike }) {
       transition={{ duration: .6, ease: [.2, .7, .2, 1] }} className="card">
       <div className="thumb" style={{ background: p.bg }}>
         {p.tag && <span className="tag">{p.tag}</span>}
-        <motion.button whileTap={{ scale: .8 }} className="heart" onClick={() => onLike(p.id)} aria-pressed={liked} aria-label={liked ? "Bỏ khỏi bộ sưu tập" : "Thêm vào bộ sưu tập"}>
+        <motion.button whileTap={{ scale: .8 }} className="heart" onClick={() => onLike(p.id)} aria-pressed={liked} aria-label={liked ? "Remove from collection" : "Add to collection"}>
           {liked ? "♥" : "♡"}
         </motion.button>
         <Thumb p={p} />
@@ -69,7 +69,7 @@ function Card({ p, liked, onLike }) {
         <div className="row"><Stars r={p.rating} n={p.reviews} /><span className="price">{fmt(p.price)}</span></div>
         <div className="acts">
           <a href="#" className="btn ghost" onClick={(e) => e.preventDefault()}>View Product</a>
-          <a className="btn" href={BUY_URL} target="_blank" rel="noopener noreferrer">Mua ngay</a>
+          <a className="btn" href={BUY_URL} target="_blank" rel="noopener noreferrer">Buy now</a>
         </div>
       </div>
     </motion.article>
@@ -79,7 +79,7 @@ function Card({ p, liked, onLike }) {
 export default function Page() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
-  const [cat, setCat] = useState("Tất cả");
+  const [cat, setCat] = useState("All");
   const [liked, setLiked] = useState([]);
   const [toast, setToast] = useState("");
   const { scrollY } = useScroll();
@@ -93,7 +93,7 @@ export default function Page() {
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(""), 1800); return () => clearTimeout(t); }, [toast]);
 
   const like = (id) => setLiked((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]));
-  const shown = PRODUCTS.filter((p) => cat === "Tất cả" || p.cat === cat);
+  const shown = PRODUCTS.filter((p) => cat === "All" || p.cat === cat);
   const saved = PRODUCTS.filter((p) => liked.includes(p.id));
   const reveal = { initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-80px" }, transition: { duration: .8, ease: [.2, .7, .2, 1] } };
   const line = (d) => ({ initial: { y: "105%" }, animate: { y: 0 }, transition: { duration: 1.1, delay: d, ease: [.16, 1, .3, 1] } });
@@ -103,12 +103,12 @@ export default function Page() {
       <header className={`nav ${solid ? "solid" : ""}`}>
         <div className="wrap">
           <a href="#home" className="logo">MUSE SKIN</a>
-          <nav className={`links ${open ? "open" : ""}`} aria-label="Điều hướng chính">
+          <nav className={`links ${open ? "open" : ""}`} aria-label="Main navigation">
             {NAV.map(([l, id]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{l}</a>)}
           </nav>
           <div className="cart">
-            <a href="#collection" style={{display:"flex",gap:8,alignItems:"center"}}><span>Bộ sưu tập</span><span className="badge">{liked.length}</span></a>
-            <button className="burger" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? "Đóng" : "Menu"}</button>
+            <a href="#collection" style={{display:"flex",gap:8,alignItems:"center"}}><span>Collection</span><span className="badge">{liked.length}</span></a>
+            <button className="burger" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? "Close" : "Menu"}</button>
           </div>
         </div>
       </header>
@@ -124,11 +124,11 @@ export default function Page() {
             </div>
             <div className="hero-side">
               <motion.p className="lede" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .9, duration: 1 }}>
-                Mỹ phẩm chọn lọc theo phong cách Hàn Quốc và những bài viết giúp bạn hiểu làn da của mình.
+                Curated Korean-style beauty and articles that help you understand your skin.
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: .8 }} style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                <a className="btn" href="#skincare">Mua skincare</a>
-                <a className="btn ghost" href="#stories">Đọc Beauty Stories</a>
+                <a className="btn" href="#skincare">Shop skincare</a>
+                <a className="btn ghost" href="#stories">Read Beauty Stories</a>
               </motion.div>
               <motion.div className="arch" style={{ y: archY }} initial={{ clipPath: "inset(100% 0 0 0)" }} animate={{ clipPath: "inset(0% 0 0 0)" }} transition={{ duration: 1.4, delay: .4, ease: [.16, 1, .3, 1] }}>
                 <HeroArt />
@@ -146,10 +146,10 @@ export default function Page() {
         <section id="discover" className="discover">
           <div className="wrap grid">
             <motion.div {...reveal}>
-              <h2>Khám phá thế giới <em>làm đẹp</em></h2>
+              <h2>Discover the world of <em>beauty</em></h2>
               <p className="lede" style={{ marginTop: 20 }}>A little inspiration, a little self-care, and a whole lot of confidence.</p>
               <div className="pillars">
-                {[["Chọn đúng sản phẩm","Gợi ý theo loại da và ngân sách, không theo xu hướng."],["Hiểu thành phần","Mỗi sản phẩm đều có giải thích công dụng bằng tiếng Việt."],["Kể chuyện của bạn","Bộ sưu tập cá nhân để lưu lại thứ bạn yêu thích."]].map(([t, d]) => (
+                {[["Choose the right products","Suggestions based on your skin type and budget, not on trends."],["Understand ingredients","Every product comes with a plain-English explanation of what it does."],["Tell your story","A personal collection to save the things you love."]].map(([t, d]) => (
                   <div className="pillar" key={t}><h3>{t}</h3><p>{d}</p></div>
                 ))}
               </div>
@@ -166,7 +166,7 @@ export default function Page() {
             <div className="head">
               <motion.h2 {...reveal}>Featured <em>products</em></motion.h2>
               <div className="tabs" role="tablist">
-                {["Tất cả", "Skincare", "Makeup"].map((c) => (
+                {["All", "Skincare", "Makeup"].map((c) => (
                   <button key={c} role="tab" aria-selected={cat === c} className={`tab ${cat === c ? "on" : ""}`} onClick={() => setCat(c)}>
                     {cat === c && <motion.span layoutId="tabpill" className="pill" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
                     {c}
@@ -184,7 +184,7 @@ export default function Page() {
 
         <section id="brands" className="brands">
           <div className="wrap">
-            <motion.h2 {...reveal}>Thương hiệu <em>chúng tôi chọn</em></motion.h2>
+            <motion.h2 {...reveal}>Brands <em>we love</em></motion.h2>
             <div className="blist">
               {BRANDS.map(([b, d], i) => (
                 <motion.a href="#" key={b} className="brow" onClick={(e) => e.preventDefault()} initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: .7, delay: i * .06 }}>
@@ -197,7 +197,7 @@ export default function Page() {
 
         <section id="stories">
           <div className="wrap">
-            <div className="head"><motion.h2 {...reveal}>Beauty <em>Stories</em></motion.h2><p className="lede">Bí quyết làm đẹp viết ngắn gọn, dễ áp dụng.</p></div>
+            <div className="head"><motion.h2 {...reveal}>Beauty <em>Stories</em></motion.h2><p className="lede">Short, practical beauty tips.</p></div>
             <div className="stories-grid">
               {[STORIES[0]].map((s) => <Story key={s.t} s={s} />)}
               <div className="side">{STORIES.slice(1).map((s) => <Story key={s.t} s={s} />)}</div>
@@ -207,9 +207,9 @@ export default function Page() {
 
         <section id="collection" className="collection">
           <div className="wrap">
-            <div className="head"><motion.h2 {...reveal}>My <em>Collection</em></motion.h2><p className="lede">Nhấn ♡ trên sản phẩm để lưu vào đây.</p></div>
+            <div className="head"><motion.h2 {...reveal}>My <em>Collection</em></motion.h2><p className="lede">Tap ♡ on a product to save it here.</p></div>
             {saved.length === 0 ? (
-              <div className="empty"><h3 style={{ fontSize: 32 }}>Bộ sưu tập đang trống</h3><p>Chọn ♡ ở sản phẩm bạn thích để bắt đầu.</p><a className="btn" href="#skincare">Xem sản phẩm</a></div>
+              <div className="empty"><h3 style={{ fontSize: 32 }}>Your collection is empty</h3><p>Tap ♡ on a product you like to get started.</p><a className="btn" href="#skincare">Browse products</a></div>
             ) : (
               <div className="mini"><AnimatePresence>{saved.map((p) => (
                 <motion.div key={p.id} layout initial={{ opacity: 0, scale: .9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .9 }} className="card">
@@ -224,9 +224,9 @@ export default function Page() {
       <footer>
         <div className="wrap">
           <div className="big serif">MUSE SKIN</div>
-          <form onSubmit={(e) => { e.preventDefault(); setToast("Đã đăng ký nhận tin"); e.target.reset(); }}>
-            <input type="email" required placeholder="Email của bạn" aria-label="Email" />
-            <button className="btn" type="submit">Nhận tin làm đẹp</button>
+          <form onSubmit={(e) => { e.preventDefault(); setToast("You're subscribed"); e.target.reset(); }}>
+            <input type="email" required placeholder="Your email" aria-label="Email" />
+            <button className="btn" type="submit">Get beauty news</button>
           </form>
           <small>© 2026 MUSE SKIN. Your Skin, Your Story.</small>
         </div>
