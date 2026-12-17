@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { motion, MotionConfig, AnimatePresence, useScroll, useTransform } from "framer-motion";
 
 const NAV = [["HOME","home"],["DISCOVER","discover"],["SKINCARE","skincare"],["MAKEUP","makeup"],["BRANDS","brands"],["BEAUTY STORIES","stories"],["MY COLLECTION","collection"]];
-
+// test
 // To use real photos: set the "img" field; <Thumb /> renders it with <img>
 const PRODUCTS = [
   { id:1, name:"Radiant Serum 30ml", brand:"MUSE SKIN", price:420000, rating:4.8, reviews:312, cat:"Skincare", bg:"#E8D9C8", fg:"#7A1F2B", shape:"dropper", tag:"Best seller", img:"/images/product-1.jpg" },
